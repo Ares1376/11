@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#0b1020">
+  <title>打工模拟器 · Office Survival</title>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main id="app">
+
+    <!-- 开始界面 -->
+    <section id="startScreen" class="screen start-screen">
+      <div class="start-card">
+        <div class="pixel-logo">
+          OFFICE<br>
+          SURVIVAL
+        </div>
+
+        <div class="hero-character" aria-hidden="true">
+          <div class="hero-shadow"></div>
+          <div class="hero-head">•ᴗ•</div>
+          <div class="hero-body">▰</div>
+          <div class="hero-leg hero-leg-left"></div>
+          <div class="hero-leg hero-leg-right"></div>
+        </div>
+
+        <h1>打工五日</h1>
+
+        <p class="subtitle">
+          努力活过五天，或者成为办公室传说。
+        </p>
+
+        <div class="rules">
+          <p>🎯 目标：撑过五个工作日</p>
+          <p>⚠️ 注意：饥饿、压力和疲劳可能让你提前失败</p>
+          <p>🌙 警告：下班以后不一定真的能下班</p>
+          <p>💡 提示：不是所有看起来安全的选择都真的安全</p>
+        </div>
+
+        <div id="publicStats" class="public-stats">
+          <div>
+            已有 <strong id="visitCount">0</strong> 次访问
+          </div>
+
+          <div>
+            当前通关率
+            <strong id="completionRate">0%</strong>
+          </div>
+        </div>
+
+        <div class="start-actions">
+          <button id="startButton" class="primary-button">
+            开始打工
+          </button>
+
+          <button id="continueButton" class="secondary-button hidden">
+            继续上次游戏
+          </button>
+        </div>
+
+        <p class="version-text">v2.1 · OFFICE CHAOS EDITION</p>
+      </div>
+    </section>
+
+    <!-- 主游戏界面 -->
+    <section id="gameScreen" class="screen hidden">
+      <header class="topbar">
+        <div class="brand-small">打工五日</div>
+
+        <div class="topbar-actions">
+          <span id="dayLabel">第 1 天</span>
+          <button id="saveButton" class="mini-button">保存</button>
+          <button id="resetButton" class="mini-button danger-mini">重开</button>
+        </div>
+      </header>
+
+      <div class="game-layout">
+
+        <!-- 左侧状态 -->
+        <aside class="status-panel">
+          <div class="panel-title">生存状态</div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>生命</span>
+              <strong id="hpValue">100</strong>
+            </div>
+            <div class="stat-bar">
+              <i id="hpBar" class="bar-hp"></i>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>精力</span>
+              <strong id="energyValue">80</strong>
+            </div>
+            <div class="stat-bar">
+              <i id="energyBar" class="bar-energy"></i>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>精神</span>
+              <strong id="mentalValue">80</strong>
+            </div>
+            <div class="stat-bar">
+              <i id="mentalBar" class="bar-mental"></i>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>压力</span>
+              <strong id="stressValue">20</strong>
+            </div>
+            <div class="stat-bar">
+              <i id="stressBar" class="bar-stress"></i>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>饥饿</span>
+              <strong id="hungerValue">15</strong>
+            </div>
+            <div class="stat-bar">
+              <i id="hungerBar" class="bar-hunger"></i>
+            </div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-row">
+              <span>疲劳</span>
+              <strong id="fatigueValue">0</strong>
+            </div>
+            <div class="stat-bar">
+              <i id="fatigueBar" class="bar-fatigue"></i>
+            </div>
+          </div>
+
+          <div class="resource-box">
+            <div>工作表现</div>
+            <strong id="performanceValue">50</strong>
+          </div>
+
+          <div class="resource-box">
+            <div>现金</div>
+            <strong>¥<span id="moneyValue">100</span></strong>
+          </div>
+        </aside>
+
+        <!-- 中央场景 -->
+        <section class="scene-panel">
+          <div class="scene-header">
+            <div>
+              <span id="eventType" class="event-type">办公室</span>
+              <h2 id="eventTitle">准备开始工作</h2>
+            </div>
+
+            <span id="eventCount" class="event-count">
+              事件 0 / 0
+            </span>
+          </div>
+
+          <div id="officeScene" class="office-scene">
+            <div class="window">
+              <div class="window-sky"></div>
+              <div class="window-building building-one"></div>
+              <div class="window-building building-two"></div>
+              <div class="window-building building-three"></div>
+              <div class="window-glass-line"></div>
+            </div>
+
+            <div class="ceiling-light light-one"></div>
+            <div class="ceiling-light light-two"></div>
+            <div class="ceiling-light light-three"></div>
+
+            <div class="desk desk-left">
+              <div class="monitor"></div>
+              <div class="desk-leg"></div>
+            </div>
+
+            <div class="desk desk-right">
+              <div class="monitor"></div>
+              <div class="desk-leg"></div>
+            </div>
+
+            <div id="character" class="character state-normal" aria-label="你的角色">
+              <div class="character-shadow"></div>
+              <div class="character-leg character-leg-left"></div>
+              <div class="character-leg character-leg-right"></div>
+
+              <div class="character-body">
+                <div class="character-arm character-arm-left"></div>
+                <div class="character-arm character-arm-right"></div>
+              </div>
+
+              <div class="character-head">
+                <span class="face-eyes">•ᴗ•</span>
+                <span class="face-tired">-﹏-</span>
+                <span class="face-shocked">⊙△⊙</span>
+              </div>
+
+              <div class="character-hair"></div>
+              <div class="character-spark"></div>
+            </div>
+
+            <div class="office-clock">18:00</div>
+            <div class="plant plant-one">🌿</div>
+            <div class="plant plant-two">🪴</div>
+            <div class="office-floor"></div>
+          </div>
+
+          <div class="event-description">
+            <p id="eventText">
+              你的工位安静得令人不安。
+            </p>
+          </div>
+
+          <div id="choiceList" class="choice-list"></div>
+
+          <div class="game-log-box">
+            <div class="log-title">工作日志</div>
+            <div id="logList" class="log-list"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 夜班界面 -->
+    <section id="nightShift" class="night-shift-overlay hidden">
+      <div class="night-backdrop"></div>
+
+      <div class="night-card">
+        <div class="night-warning">
+          <span></span>
+          NIGHT SHIFT DETECTED
+          <span></span>
+        </div>
+
+        <div class="night-moon">☾</div>
+
+        <h2>下班时间已被取消</h2>
+
+        <p class="night-description">
+          你刚准备离开办公室，老板发来了一条消息：
+          “方便再处理一个小问题吗？”
+        </p>
+
+        <div class="night-clock">
+          <span>当前时间</span>
+          <strong id="nightClock">18:01</strong>
+        </div>
+
+        <div id="nightChoices" class="night-choices">
+          <button class="night-choice" data-night-choice="stay">
+            <strong>留下加班</strong>
+            <small>表现上升，但会消耗大量精力</small>
+          </button>
+
+          <button class="night-choice" data-night-choice="negotiate">
+            <strong>只处理最重要的部分</strong>
+            <small>折中方案，风险和收益都比较低</small>
+          </button>
+
+          <button class="night-choice" data-night-choice="leave">
+            <strong>关掉电脑，直接离开</strong>
+            <small>保住精神状态，但可能影响表现</small>
+          </button>
+        </div>
+
+        <div class="night-footnote">
+          夜班次数越多，疲劳累积越快。
+        </div>
+      </div>
+    </section>
+
+    <!-- 每日过渡 -->
+    <section id="dayTransition" class="day-transition hidden">
+      <div class="transition-stars"></div>
+      <div class="transition-orbit orbit-one"></div>
+      <div class="transition-orbit orbit-two"></div>
+
+      <div class="transition-content">
+        <div class="transition-moon">☾</div>
+        <div class="transition-kicker">OFFICE SURVIVAL</div>
+
+        <h2 id="transitionTitle">下班时间</h2>
+
+        <p id="transitionText">
+          你终于暂时离开了办公室。
+        </p>
+
+        <div class="transition-progress">
+          <i id="transitionProgressBar"></i>
+        </div>
+
+        <div id="transitionCountdown">
+          下一天即将开始……
+        </div>
+      </div>
+    </section>
+
+    <!-- 失败界面 -->
+    <section id="deathScreen" class="screen result-screen hidden">
+      <div class="failure-noise"></div>
+
+      <div class="result-card failure-card">
+        <div class="failure-label">SYSTEM FAILURE</div>
+
+        <div class="boss-avatar">ಠ_ಠ</div>
+
+        <h1 id="deathTitle">你倒下了</h1>
+
+        <div id="deathCause" class="cause-box">
+          你的身体和精神拒绝继续工作。
+        </div>
+
+        <p id="deathDescription" class="result-description">
+          这不是结束，只是本次打工体验提前终止。
+        </p>
+
+        <div class="result-stats">
+          <div>
+            <span>坚持天数</span>
+            <strong id="deathDay">1</strong>
+          </div>
+
+          <div>
+            <span>工作表现</span>
+            <strong id="deathPerformance">50</strong>
+          </div>
+
+          <div>
+            <span>夜班次数</span>
+            <strong id="deathNightShift">0</strong>
+          </div>
+        </div>
+
+        <button id="restartButton" class="primary-button">
+          重新开始
+        </button>
+      </div>
+    </section>
+
+    <!-- 结局界面 -->
+    <section id="endingScreen" class="screen result-screen hidden">
+      <div class="result-card ending-card">
+        <div class="success-label">WEEK COMPLETED</div>
+
+        <div class="ending-icon">☀</div>
+
+        <h1 id="endingTitle">你活过了五天</h1>
+
+        <p id="endingDescription" class="result-description">
+          你成功走出了办公室。
+        </p>
+
+        <div class="result-stats">
+          <div>
+            <span>坚持天数</span>
+            <strong id="endingDay">5</strong>
+          </div>
+
+          <div>
+            <span>工作表现</span>
+            <strong id="endingPerformance">50</strong>
+          </div>
+
+          <div>
+            <span>夜班次数</span>
+            <strong id="endingNightShift">0</strong>
+          </div>
+        </div>
+
+        <button id="endingRestartButton" class="primary-button">
+          再来一次
+        </button>
+      </div>
+    </section>
+
+    <!-- 通知 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- Supabase：必须先于 game.js 加载 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    window.SUPABASE_URL =
+      "https://sflvjspersdzxrqkvtgg.supabase.co";
+
+    window.SUPABASE_ANON_KEY =
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNmbHZqc3BlcnNkenhycWt2dGdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxMDA4MjksImV4cCI6MjA5OTY3NjgyOX0.2yNc2dlZm59IIOnGwPNJtiwwkoqQjnePZefkLRxeB8E";
+  </script>
+
+  <script src="./game.js"></script>
+</body>
+</html>
